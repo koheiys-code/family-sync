@@ -1,8 +1,5 @@
-[runner]
-fastReruns = true
-
 [server]
-maxUploadSize = 200
+disconnectedSessionTTL = 1800  # 30分
 
 [browser]
 gatherUsageStats = false
