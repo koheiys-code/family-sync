@@ -16,6 +16,10 @@ import gspread
 
 
 # Google Sheets APIのアクセス権限スコープ
+# gspreadのHTTPタイムアウト(秒): (接続, 読み取り)。
+# 既定はNone(無期限)で、切れた接続を掴むと永久に止まるため明示的に設定する。
+GSPREAD_TIMEOUT = (5, 30)
+
 SCOPES = [
     'https://www.googleapis.com/auth/spreadsheets',
     'https://www.googleapis.com/auth/drive',
@@ -67,6 +71,7 @@ class ItemsManager:
             service_account_info, scopes=SCOPES
         )
         self.client = gspread.authorize(credentials)
+        self.client.set_timeout(GSPREAD_TIMEOUT)
         self.ss = self.client.open_by_url(ss_url)
         self.shopping_sheet_name = shopping_sheet_name
         self.stock_sheet_name = stock_sheet_name
