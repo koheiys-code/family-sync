@@ -627,7 +627,6 @@ class ExpensesManager(Manager):
         ax.set_xlabel('月', fontsize=11)
         labels = [m[2:4]+'/'+m[5:-1] for m in trend_df.index]  # 2026年4月→26/4
         ax.set_xticklabels(labels, rotation=45, ha='right', rotation_mode='anchor')
-        ax.set_xticklabels(trend_df.index, rotation=0)
         ax.grid(axis='y', linestyle='--', alpha=0.5)
 
         # 凡例（小分類リスト）を右側に配置
@@ -661,7 +660,7 @@ class ExpensesManager(Manager):
             if df.empty:
                 continue
 
-            df['年月日'] = pd.to_datetime(df['年月日'], format='%Y%m%d')
+            df['年月日'] = pd.to_datetime(df['年月日'], format='%y/%m')
             df['入金金額'] = df['入金金額'].astype(int)
             df['出金金額'] = df['出金金額'].astype(int)
             df = df.sort_values('年月日')
