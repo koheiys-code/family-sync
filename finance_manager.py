@@ -680,7 +680,7 @@ class ExpensesManager(Manager):
             ax.yaxis.set_major_formatter(ticker.StrMethodFormatter('{x:,.0f}'))
             ax.set_ylim(bottom=0)
             ax.xaxis.set_major_locator(mdates.AutoDateLocator(minticks=3, maxticks=6))
-            ax.xaxis.set_major_formatter(mdates.DateFormatter('%y/%-m'))  # 例: 26/4
+            ax.xaxis.set_major_formatter(mdates.DateFormatter('%Y/%-m/%-d'))  # 例: 26/4/2
             fig.autofmt_xdate(rotation=45, ha='right')
             plot_dict[account_name] = fig
 
@@ -715,7 +715,9 @@ class ExpensesManager(Manager):
         ax.set_ylabel('金額 (円)')
         ax.yaxis.set_major_formatter(ticker.StrMethodFormatter('{x:,.0f}'))
         ax.set_ylim(bottom=0)
-        fig.autofmt_xdate()
+        ax.xaxis.set_major_locator(mdates.AutoDateLocator(minticks=3, maxticks=6))
+        ax.xaxis.set_major_formatter(mdates.DateFormatter('%Y/%-m/%-d'))  # 例: 26/4/2
+        fig.autofmt_xdate(rotation=45, ha='right')
         return fig
 
 
