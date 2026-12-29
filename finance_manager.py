@@ -664,7 +664,10 @@ class ExpensesManager(Manager):
             df['年月日'] = pd.to_datetime(df['年月日'], format='%Y%m%d')
             df['入金金額'] = df['入金金額'].astype(int)
             df['出金金額'] = df['出金金額'].astype(int)
-            df = df.sort_values('年月日')
+            # 日ごとに合計し、終値の残高だけをプロットする
+            df = (df.groupby('年月日')[['入金金額', '出金金額']].sum()
+                    .sort_index()
+                    .reset_index())
             df['残高'] = (df['入金金額'] - df['出金金額']).cumsum()
 
             fig, ax = plt.subplots()
