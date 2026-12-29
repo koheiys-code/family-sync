@@ -539,7 +539,8 @@ class ExpensesManager(Manager):
 
             ax.set_title(f'{mode}金額の推移', fontsize=13, pad=15)
             ax.set_xlabel('月', fontsize=11)
-            ax.set_xticklabels(trend_df.index, rotation=0)
+            labels = [m[2:] for m in trend_df.index]
+            ax.set_xticklabels(labels, rotation=45, ha='right', rotation_mode='anchor')
             ax.set_ylabel('金額（円）', fontsize=11)
             ax.yaxis.set_major_formatter(ticker.FuncFormatter(lambda x, p: f'{int(x):,}'))
             ax.grid(axis='y', linestyle='--', alpha=0.5)
